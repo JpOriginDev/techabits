@@ -1,0 +1,16 @@
+name: Add a tip
+description: Share a tech tip. It appears on the website after review.
+title: "Tip: "
+labels: [tip]
+body:
+  - {type: input, id: title, attributes: {label: Title, placeholder: Make your phone feel faster}, validations: {required: true}}
+  - {type: dropdown, id: topic, attributes: {label: Topic, options: ["📱 Phone", "💻 PC & Windows", "🍎 Mac", "🤖 AI Tools", "🌐 Browser", "🧩 Apps", "🔒 Privacy & Security", "🛠️ Dev Tools", "⚡ Productivity"]}, validations: {required: true}}
+  - {type: dropdown, id: difficulty, attributes: {label: Difficulty, options: ["🟢 Easy", "🟡 Medium", "🔴 Advanced"]}, validations: {required: true}}
+  - {type: input, id: description, attributes: {label: Short description, description: One sentence.}, validations: {required: true}}
+  - {type: input, id: tags, attributes: {label: Tags, placeholder: "android, speed, free"}, validations: {required: true}}
+  - {type: input, id: before, attributes: {label: Before, description: What it is like now.}, validations: {required: true}}
+  - {type: input, id: after, attributes: {label: After, description: What it is like after the tip.}, validations: {required: true}}
+  - {type: textarea, id: steps, attributes: {label: Steps, description: One step per line.}, validations: {required: true}}
+  - {type: textarea, id: undo, attributes: {label: Undo, description: How to go back.}, validations: {required: true}}
+  - {type: textarea, id: notes, attributes: {label: Things to know, description: Risks or limits.}}
+  - {type: input, id: tested, attributes: {label: Tested on, placeholder: "Pixel 8, Android 15"}, validations: {required: true}}

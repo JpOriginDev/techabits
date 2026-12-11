@@ -33,6 +33,22 @@ article table{border-collapse:collapse;display:block;overflow-x:auto}
 article td,article th{border:1px solid var(--border);padding:6px 10px;text-align:left}
 article blockquote{margin:12px 0;padding:4px 14px;border-left:4px solid var(--accent);background:var(--soft)}
 article img{max-width:100%}
+body.feeding{overflow:hidden}
+.feeding main{margin:0;width:100%}
+.feeding header{position:fixed;z-index:2;top:0;left:0;right:0;padding:12px 16px;align-items:center}
+.feeding header h1{font-size:1.2rem}
+.feeding header p{display:none}
+#feed{height:100vh;height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory}
+.slide{height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;overflow-y:auto;padding:76px 24px 32px;background:linear-gradient(160deg,var(--soft),var(--bg) 65%)}
+.inner{margin:auto;width:min(100%,520px);text-align:center}
+.inner h2{font-size:clamp(1.8rem,7vw,2.8rem);line-height:1.15;margin:12px 0}
+.change{margin:22px 0;font-size:1.1rem}
+.change span{color:var(--muted);text-decoration:line-through}
+.change b{display:block;color:var(--ok);font-size:1.35rem}
+.how{text-align:left;margin-top:18px}
+.how li{margin:10px 0}
+.actions{display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.add{display:inline-block;padding:9px 13px;border:1px solid var(--border);border-radius:10px;background:var(--card);text-decoration:none}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -40,24 +56,19 @@ article img{max-width:100%}
 <main>
   <header>
     <div><h1><a href="#" style="color:inherit;text-decoration:none">💡 TecHabits</a></h1><p class="muted">Small tech tips → smart daily habits.</p></div>
-    <button id="theme" type="button" aria-label="Switch theme">🌓</button>
+    <div><a class="add" href="https://github.com/JpOriginDev/techabits/issues/new?template=tip.yml" target="_blank" rel="noopener">➕ Add a tip</a> <button id="view" type="button"></button> <button id="theme" type="button" aria-label="Switch theme">🌓</button></div>
   </header>
 
-  <section id="home">
+  <section id="feed" aria-label="Tips feed"></section>
+
+  <section id="home" hidden>
     <p class="muted" id="progress"></p>
-    <div class="track"><div id="fill" style="width:0"></div></div>
     <div class="bar">
       <input id="search" type="search" placeholder="Search tips, subjects or tags…" aria-label="Search tips">
       <select id="sort" aria-label="Sort tips"><option value="new">Newest first</option><option value="title">Title A–Z</option><option value="difficulty">Easiest first</option></select>
-      <button class="primary" id="random" type="button">🎲 Surprise me</button>
     </div>
     <div class="chips" id="topics"></div>
     <div class="grid" id="list"></div>
-  </section>
-
-  <section id="reader" hidden>
-    <div class="bar"><button id="back" type="button">← All tips</button><button class="primary" id="tried" type="button"></button></div>
-    <article id="content"></article>
   </section>
 </main>
 <script>
@@ -112,6 +123,40 @@ function render(md, base) {
   }).join("");
 }
 
+// One full-screen slide per tip; "## " sections hold the steps and extras.
+function slide(tip) {
+  const base = tip.path.replace(/[^/]+$/, "");
+  const how = tip.body.replace(/<!--[\s\S]*?-->/g, "").split(/^## /m).slice(1).map(part => {
+    const [name, ...rest] = part.split("\n");
+    return `<h3>${esc(name.trim())}</h3>${render(rest.join("\n").trim(), base)}`;
+  }).join("");
+  return `<div class="slide" data-path="${esc(tip.path)}"><div class="inner">
+    <small class="muted">${[tip.topic, tip.time, tip.difficulty].filter(Boolean).map(esc).join(" · ")}</small>
+    <h2>${esc(tip.title)}</h2>
+    <p>${esc(tip.description)}</p>
+    <p class="change"><span>${esc(tip.before || "")}</span><b>${esc(tip.after || "")}</b></p>
+    <button type="button" class="primary" data-act="how" aria-expanded="false">Show me how</button>
+    <div class="how" hidden>${how}<p class="muted">Tested on: ${esc(tip.tested || "not stated")}</p></div>
+    <div class="actions"><button type="button" data-act="save" aria-pressed="false">♡ Save</button><button type="button" data-act="share">↗ Share</button></div>
+    <p class="muted hintline">⌃ Swipe up for the next tip</p>
+  </div></div>`;
+}
+
+function buildFeed() {
+  const newest = [...tips].sort((a, b) => b.path.localeCompare(a.path));
+  $("feed").innerHTML = newest.map(slide).join("") +
+    `<div class="slide"><div class="inner"><h2>🎉 You're all caught up</h2><p>New tips every week.</p></div></div>`;
+  tips.forEach(t => mark(t.path));
+}
+
+const slideFor = path => [...$("feed").children].find(el => el.dataset.path === path);
+
+function mark(path) {
+  const button = slideFor(path).querySelector("[data-act=save]");
+  button.setAttribute("aria-pressed", tried.has(path));
+  button.textContent = tried.has(path) ? "♥ Saved" : "♡ Save";
+}
+
 const hash = tip => "#" + encodeURIComponent(tip.path);
 const level = t => ["🟢", "🟡", "🔴"].findIndex(c => (t.difficulty || "").startsWith(c));
 
@@ -129,27 +174,24 @@ function draw() {
     <h2><a href="${hash(t)}">${esc(t.title)}</a></h2>
     <p>${esc(t.description)}</p>
     ${t.tags.map(g => `<button type="button" class="tag" data-tag="${esc(g)}">#${esc(g)}</button>`).join("")}
-    ${tried.has(t.path) ? '<p class="done">✓ Tried</p>' : ""}</div>`).join("") || "<p>No tips match. Try another word.</p>";
+    ${tried.has(t.path) ? '<p class="done">♥ Saved</p>' : ""}</div>`).join("") || "<p>No tips match. Try another word.</p>";
 
   $("topics").innerHTML = ["All", ...new Set(tips.map(t => t.topic))]
     .map(n => `<button type="button" aria-pressed="${n === topic}" data-topic="${esc(n)}">${esc(n)}</button>`).join("");
 
-  const done = tips.filter(t => tried.has(t.path)).length;
-  $("progress").textContent = `You have tried ${done} of ${tips.length} tips`;
-  $("fill").style.width = tips.length ? `${done / tips.length * 100}%` : "0";
+  const saved = tips.filter(t => tried.has(t.path)).length;
+  $("progress").textContent = `${tips.length} tips · ${saved} saved`;
 }
 
-const current = () => tips.find(t => hash(t) === location.hash);
-
 function route() {
-  const tip = current();
-  $("home").hidden = !!tip;
-  $("reader").hidden = !tip;
-  if (tip) {
-    $("content").innerHTML = render(tip.body, tip.path.replace(/[^/]+$/, ""));
-    $("tried").textContent = tried.has(tip.path) ? "✓ Tried (undo)" : "I tried this";
-    scrollTo(0, 0);
-  } else draw();
+  const browse = location.hash === "#all";
+  $("home").hidden = !browse;
+  $("feed").hidden = browse;
+  document.body.classList.toggle("feeding", !browse);
+  $("view").textContent = browse ? "▶ Feed" : "☰ All tips";
+  if (browse) return draw();
+  const tip = tips.find(t => hash(t) === location.hash);
+  if (tip) slideFor(tip.path).scrollIntoView();
 }
 
 $("search").oninput = $("sort").onchange = draw;
@@ -159,13 +201,27 @@ $("list").onclick = e => {
   const card = e.target.closest(".card");
   if (card) location.hash = card.dataset.hash;
 };
-$("random").onclick = () => { if (tips.length) location.hash = hash(tips[Math.floor(Math.random() * tips.length)]); };
-$("back").onclick = () => { location.hash = ""; };
-$("tried").onclick = () => {
-  const { path } = current();
-  tried.has(path) ? tried.delete(path) : tried.add(path);
-  store.set("th-tried", [...tried]);
-  route();
+$("view").onclick = () => { location.hash = location.hash === "#all" ? "" : "all"; };
+$("feed").onclick = async e => {
+  const button = e.target.closest("[data-act]");
+  if (!button) return;
+  const el = button.closest(".slide"), path = el.dataset.path, tip = tips.find(t => t.path === path);
+  if (button.dataset.act === "how") {
+    const how = el.querySelector(".how");
+    how.hidden = !how.hidden;
+    button.setAttribute("aria-expanded", !how.hidden);
+    button.textContent = how.hidden ? "Show me how" : "Hide steps";
+  } else if (button.dataset.act === "save") {
+    tried.has(path) ? tried.delete(path) : tried.add(path);
+    store.set("th-tried", [...tried]);
+    mark(path);
+  } else {
+    const link = location.origin + location.pathname + hash(tip);
+    try {
+      if (navigator.share) await navigator.share({ title: tip.title, url: link });
+      else { await navigator.clipboard.writeText(link); button.textContent = "✓ Link copied"; }
+    } catch {}
+  }
 };
 const root = document.documentElement;
 root.dataset.theme = store.get("th-theme", matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
@@ -177,9 +233,10 @@ onhashchange = route;
     const get = async p => { const r = await fetch(p); if (!r.ok) throw new Error(p); return r; };
     const paths = await (await get("tips.json")).json();
     tips = await Promise.all(paths.map(async p => parse(p, await (await get(p)).text())));
+    buildFeed();
     route();
   } catch (error) {
-    $("list").textContent = "Could not load the tips. Please refresh the page.";
+    $("feed").textContent = "Could not load the tips. Please refresh the page.";
     console.error(error);
   }
 })();
