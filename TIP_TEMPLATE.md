@@ -25,3 +25,4 @@ Risks, side effects or devices where it does not work.
 <!-- Topics: 📱 Phone · 💻 PC & Windows · 🍎 Mac · 🤖 AI Tools · 🌐 Browser · 🧩 Apps · 🔒 Privacy & Security · 🛠️ Dev Tools · ⚡ Productivity -->
 <!-- Difficulty: 🟢 Easy · 🟡 Medium · 🔴 Advanced -->
 <!-- Optional GIF or screenshot: add ![what it shows](images/name.gif) under Steps. -->
+<!-- Easier: use the "Add a tip" form on the website. It creates this file for you after approval. -->

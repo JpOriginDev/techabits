@@ -14,9 +14,14 @@ Swipe through tips, tap **Show me how** for the steps, then **Save** or **Share*
 
 ## ➕ Add a tip
 
-Fill in the [Add a tip form](https://github.com/JpOriginDev/techabits/issues/new?template=tip.yml) (a free GitHub account is needed). It appears on the website after review.
+**How it works**
 
-**Reviewing (owner):** read and test the tip, then add the `approved` label. It publishes itself.
+1. Someone taps **➕ Add a tip** on the website, which opens a form on GitHub. They need a free GitHub account.
+2. They fill in the boxes and submit it.
+3. You read and test the tip, then add the `approved` label.
+4. The automation creates the file, adds it to `tips.json` and the README, publishes the site and closes the request.
+
+[Open the form](https://github.com/JpOriginDev/techabits/issues/new?template=tip.yml)
 
 ## ⚠️ Disclaimer
 
