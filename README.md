@@ -2,6 +2,8 @@
 
 **Small tech tips → smart daily habits.**
 
+**🚀 Live site:** https://jporigindev.github.io/techabits/
+
 <p align="left">
   <a href="https://github.com/JpOriginDev/techabits/stargazers"><img src="https://img.shields.io/github/stars/JpOriginDev/techabits?style=for-the-badge&logo=github&label=%E2%AD%90%20Likes&color=yellow" alt="Likes"></a>
   <img src="https://komarev.com/ghpvc/?username=JpOriginDev-techabits&label=%F0%9F%91%80%20Views&color=3DDC84&style=for-the-badge" alt="Views">
@@ -70,7 +72,7 @@ techabits/
 2. Copy `TIP_TEMPLATE.md` into it and rename it, e.g. `01-tip-name.md`
 3. Fill in every section and add screenshots to `images/`
 4. Start a thread in **Discussions → Tips** and paste its link into the tip
-5. Add a row to the **Tips Index** above, with a new views badge number
+5. Add the file path to `tips.json` (for the website) and a row to the **Tips Index** above, with a new views badge number
 6. At the end of the month, update `CHANGELOG.md`
 
 ---

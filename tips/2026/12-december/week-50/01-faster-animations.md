@@ -1,4 +1,7 @@
 ---
+title: Make your phone feel faster with animation scale
+topic: 📱 Phone
+difficulty: 🟡 Medium
 subject: Phone speed
 description: Shorten Android animations so apps and menus open sooner.
 tags: [android, speed, settings, free, no-install]

@@ -1,4 +1,7 @@
 ---
+title: Tip title
+topic: 📱 Phone
+difficulty: 🟢 Easy
 subject: Main subject, e.g. Phone speed
 description: One short sentence about the tip.
 tags: [android, speed, free]
