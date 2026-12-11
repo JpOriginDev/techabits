@@ -38,9 +38,9 @@ Every tip has a **real example**, its **benefits**, and a **before → after** r
 
 ## 📚 Tips Index
 
-| # | Tip | Topic | Difficulty | Added | Views |
-|---|-----|-------|-----------|-------|-------|
-| 1 | [Make your phone feel faster with animation scale](tips/2026/12-december/week-50/01-faster-animations.md) | 📱 Phone | 🟡 Medium | Dec 2026 · Week 50 | ![views](https://komarev.com/ghpvc/?username=JpOriginDev-techabits-tip-001&label=views&color=3DDC84&style=flat-square) |
+| # | Tip | Subject | Short description | Tags | Topic | Difficulty | Added | Views |
+|---|-----|---------|-------------------|------|-------|-----------|-------|-------|
+| 1 | [Make your phone feel faster with animation scale](tips/2026/12-december/week-50/01-faster-animations.md) | Phone speed | Shorten Android animations so apps and menus open sooner. | `android` `speed` `settings` `free` `no-install` | 📱 Phone | 🟡 Medium | Dec 2026 · Week 50 | ![views](https://komarev.com/ghpvc/?username=JpOriginDev-techabits-tip-001&label=views&color=3DDC84&style=flat-square) |
 
 <!-- Add new tips below. Views badge: change tip-001 → tip-002, tip-003… -->
 

@@ -1,3 +1,9 @@
+---
+subject: Phone speed
+description: Shorten Android animations so apps and menus open sooner.
+tags: [android, speed, settings, free, no-install]
+---
+
 # 💡 Make your phone feel faster with animation scale
 
 ![views](https://komarev.com/ghpvc/?username=JpOriginDev-techabits-tip-001&label=%F0%9F%91%80%20views&color=3DDC84&style=flat-square)

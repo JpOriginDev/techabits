@@ -1,3 +1,9 @@
+---
+subject: Main subject, e.g. Phone speed
+description: One short sentence about the tip.
+tags: [android, speed, free]
+---
+
 # 💡 Tip Title Here
 
 <!-- 1. Change tip-XXX to this tip's number (tip-002, tip-003…)
