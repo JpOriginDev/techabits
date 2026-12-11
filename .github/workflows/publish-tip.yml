@@ -19,6 +19,7 @@ jobs:
       - name: Create the tip
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_USER: ${{ github.event.issue.user.login }}
         run: python3 .github/scripts/publish_tip.py
       - name: Save and publish
         env:

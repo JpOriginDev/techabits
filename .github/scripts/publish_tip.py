@@ -41,6 +41,7 @@ tags: [{", ".join(filter(None, tags))}]
 before: {one("Before")}
 after: {one("After")}
 tested: {one("Tested on")}
+by: {os.environ["ISSUE_USER"]}
 ---
 
 ## Steps

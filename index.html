@@ -134,6 +134,7 @@ function slide(tip) {
     <small class="muted">${[tip.topic, tip.time, tip.difficulty].filter(Boolean).map(esc).join(" · ")}</small>
     <h2>${esc(tip.title)}</h2>
     <p>${esc(tip.description)}</p>
+    ${tip.by ? `<p class="muted">💡 Idea by <a href="https://github.com/${encodeURIComponent(tip.by)}" target="_blank" rel="noopener">@${esc(tip.by)}</a></p>` : ""}
     <p class="change"><span>${esc(tip.before || "")}</span><b>${esc(tip.after || "")}</b></p>
     <button type="button" class="primary" data-act="how" aria-expanded="false">Show me how</button>
     <div class="how" hidden>${how}<p class="muted">Tested on: ${esc(tip.tested || "not stated")}</p></div>
@@ -163,7 +164,7 @@ const level = t => ["🟢", "🟡", "🔴"].findIndex(c => (t.difficulty || "").
 function draw() {
   const q = $("search").value.trim().toLowerCase();
   const shown = tips.filter(t => (topic === "All" || t.topic === topic) &&
-    [t.title, t.subject, t.description, t.topic, ...t.tags].join(" ").toLowerCase().includes(q));
+    [t.title, t.subject, t.description, t.topic, t.by, ...t.tags].join(" ").toLowerCase().includes(q));
   const sort = $("sort").value;
   if (sort === "title") shown.sort((a, b) => a.title.localeCompare(b.title));
   else if (sort === "difficulty") shown.sort((a, b) => level(a) - level(b));

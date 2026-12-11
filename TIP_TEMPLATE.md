@@ -9,6 +9,7 @@ time: 1 min
 before: What it is like now
 after: What it is like after the tip
 tested: Device and version, e.g. Pixel 8, Android 15
+by: your-github-username
 ---
 
 ## Steps

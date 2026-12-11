@@ -20,6 +20,7 @@ Swipe through tips, tap **Show me how** for the steps, then **Save** or **Share*
 2. They fill in the boxes and submit it.
 3. You read and test the tip, then add the `approved` label.
 4. The automation creates the file, adds it to `tips.json` and the README, publishes the site and closes the request.
+5. The sender's GitHub username is shown on the tip as "Idea by".
 
 [Open the form](https://github.com/JpOriginDev/techabits/issues/new?template=tip.yml)
 
