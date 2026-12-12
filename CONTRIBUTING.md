@@ -23,9 +23,26 @@ A good tip:
    `tips/<year>/<month>/week-<number>/<nn>-<short-name>.md` and add that path to `tips.json`.
 3. Run the site locally from the repository folder: `python -m http.server 8000`,
    then open <http://localhost:8000>. Opening `index.html` directly will not load the tips.
-4. Open a pull request.
+4. Check both themes, a phone-width window and a desktop one.
+5. Open a pull request.
 
 The site is plain HTML, CSS and JavaScript with no build step. Please avoid adding dependencies.
+
+### Tip file format
+
+The front matter at the top of a tip holds one `name: value` per line.
+
+| Field | Needed | Used for |
+|-------|--------|----------|
+| `title`, `topic`, `difficulty`, `description` | Yes | The tip card and page |
+| `tags` | Recommended | Search and tag buttons, written as `[a, b]` |
+| `before`, `after` | Recommended | The before and after lines |
+| `subject` | No | Extra search words |
+| `time` | No | How long the tip takes |
+| `by` | No | GitHub username shown as "Idea by" |
+
+Each `## ` section in the body (Steps, Undo, Things to know or your own) appears under
+**Show me how**. Text above the first `## ` section is not shown.
 
 Tip files support headings, lists, tables, quotes, links, images, **bold**, *italic* and
 `inline code`. Fenced code blocks are not supported.

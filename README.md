@@ -10,7 +10,14 @@
   <b>jporigindev.github.io/techabits/#all</b>
 </p>
 
-Search all tips by word, topic or tag, open one, tap **Show me how** for the steps, then **Save** or **Share** the ones you like.
+## ✨ What you can do
+
+- **Find a tip:** search by word, pick a topic or tap a tag. Sort by newest, title or difficulty.
+- **Read it:** open a tip and tap **Show me how** for the steps and how to undo them.
+- **Move between tips:** use the **‹ ›** arrows, the arrow keys or swipe.
+- **Play tips:** tap **▶ Play tips** to move on every 8 seconds, with a progress bar. Pause at any time; moving by hand also stops it.
+- **Keep and pass on:** **Save** tips (kept in your browser only) or **Share** a link.
+- **Light or dark:** follows your device, and 🌓 switches it.
 
 ## ➕ Add a tip
 
@@ -37,7 +44,10 @@ Then open <http://localhost:8000>. There is no build step.
 | `tips.json` | The list of tips the site loads |
 | `TIP_TEMPLATE.md` | Starting point for a new tip |
 | `images/` | Images used in this README |
-| `.github/` | Issue forms and the publishing workflow |
+| `.github/` | Issue forms, pull request template and the publishing workflow |
+| `.nojekyll` | Tells GitHub Pages to serve the files as they are |
+
+More: [Accessibility](ACCESSIBILITY.md) · [Security](SECURITY.md) · [Code of Conduct](CODE_OF_CONDUCT.md)
 
 ## ⚠️ Disclaimer
 
