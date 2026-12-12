@@ -2,16 +2,15 @@
 
 **Small tech tips → smart daily habits.**
 
-## 🚀 [Open TecHabits → jporigindev.github.io/techabits](https://jporigindev.github.io/techabits/)
+<p align="center">
+  <a href="https://jporigindev.github.io/techabits/">
+    <img src="https://img.shields.io/badge/%F0%9F%9A%80_Open_TecHabits-Swipe_the_latest_tips-2ea44f?style=for-the-badge" alt="Open TecHabits" height="48">
+  </a>
+  <br>
+  <b>jporigindev.github.io/techabits</b>
+</p>
 
 Swipe through tips, tap **Show me how** for the steps, then **Save** or **Share** the ones you like. Use **All tips** to search by word, topic or tag.
-
-## 📚 Tips
-
-| Tip | Topic | Difficulty |
-|-----|-------|------------|
-| [Make your phone feel faster with animation scale](https://jporigindev.github.io/techabits/#tips%2F2026%2F12-december%2Fweek-50%2F01-faster-animations.md) | 📱 Phone | 🟡 Medium |
-| [See your analytics events live on your Android screen](https://jporigindev.github.io/techabits/#tips%2F2026%2F12-december%2Fweek-50%2F02-event-box-analytics-on-screen.md) | 🛠️ Dev Tools | 🟡 Medium |
 
 ## ➕ Add a tip
 
@@ -20,7 +19,7 @@ Swipe through tips, tap **Show me how** for the steps, then **Save** or **Share*
 1. Someone taps **➕ Add a tip** on the website, which opens a form on GitHub. They need a free GitHub account.
 2. They fill in the boxes and submit it.
 3. You read and test the tip, then add the `approved` label.
-4. The automation creates the file, adds it to `tips.json` and the README, publishes the site and closes the request.
+4. The automation creates the file, adds it to `tips.json`, publishes the site and closes the request.
 5. The sender's GitHub username is shown on the tip as "Idea by".
 
 [Open the form](https://github.com/JpOriginDev/techabits/issues/new?template=tip.yml)

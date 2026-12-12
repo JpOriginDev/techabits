@@ -1,5 +1,5 @@
 """Turn an approved "Add a tip" issue into a tip file. The issue text is untrusted."""
-import datetime, io, json, os, re, sys, urllib.parse
+import datetime, io, json, os, re, sys
 
 NEEDED = ["Title", "Topic", "Difficulty", "Short description", "Tags", "Before", "After", "Steps", "Undo", "Tested on"]
 
@@ -57,12 +57,4 @@ by: {os.environ["ISSUE_USER"]}
 tips = json.loads(read("tips.json"))
 write("tips.json", json.dumps(tips + [path], indent=2) + "\n")
 
-# Add a row under the last row of the README tips table.
-link = "https://jporigindev.github.io/techabits/#" + urllib.parse.quote(path, safe="")
-safe = re.sub(r"([\\\[\]|<>])", r"\\\1", title)
-row = f"| [{safe}]({link}) | {one('Topic')} | {one('Difficulty')} |"
-lines = read("README.md").split("\n")
-last = max(i for i, line in enumerate(lines) if line.startswith("|"))
-lines.insert(last + 1, row)
-write("README.md", "\n".join(lines))
 print(path)
