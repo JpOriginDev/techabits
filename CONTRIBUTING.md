@@ -1,7 +1,14 @@
 # Contributing to TecHabits
 
 Thanks for helping. By contributing you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md)
-and to release your contribution under the [MIT License](LICENSE).
+and to the contribution terms below.
+
+## Contribution terms
+
+You keep the copyright in what you submit. By submitting a tip or a change, you confirm that it is
+your own work and you give Jaydeep Patel a worldwide, royalty-free, permanent and irrevocable right
+to use, edit, publish and license it as part of TecHabits. Published tips credit your GitHub
+username. The project itself is [all rights reserved](LICENSE).
 
 ## Share a tip (no coding needed)
 

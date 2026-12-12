@@ -15,8 +15,7 @@
 :root[data-theme=dark]{color-scheme:dark;--bg:#101521;--card:#1a2232;--text:#edf2fb;--muted:#a4b0c5;--accent:#78a6ff;--border:#354158;--soft:#263149;--ok:#6ee7a0}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,Segoe UI,sans-serif}
-main{padding:24px clamp(16px,3vw,40px)}
-body.feeding main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;box-sizing:border-box}
+main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;box-sizing:border-box;padding:24px var(--pad)}
 header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 h1{margin:0;font-size:clamp(1.8rem,6vw,2.6rem)}
 a{color:var(--accent)}
@@ -54,7 +53,7 @@ article img{max-width:100%}
 .feeding header h1{font-size:1.2rem}
 .feeding header p{display:none}
 .feeding .brand{display:flex;align-items:center;gap:6px}
-#back{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:none}
+#back{border:0;border-radius:50%;background:none}
 #back:hover{background:var(--soft)}
 @media(max-width:480px){.feeding header h1{display:none}}
 #feed{flex:1;display:flex;flex-direction:column;align-items:center;gap:12px;overflow-x:clip}
@@ -62,13 +61,11 @@ article img{max-width:100%}
 #tipcard>*{width:100%;max-width:900px;margin-left:auto;margin-right:auto}
 #tipcard>button,#tipcard>.row{width:auto}
 #tipcard h2{font-size:clamp(1.6rem,4.5vw,3rem);line-height:1.2;margin-top:12px;margin-bottom:12px}
-.arrow{position:fixed;z-index:2;top:calc(50% - 26px);display:grid;place-items:center;width:52px;height:52px;padding:0;border-radius:50%;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--card));border:1.5px solid color-mix(in srgb,var(--accent) 55%,transparent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 10%,transparent),0 6px 18px #0004}
+.arrow{position:fixed;z-index:2;top:calc(50% - var(--arrow) / 2);display:grid;place-items:center;width:var(--arrow);height:var(--arrow);padding:0;border-radius:50%;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--card));border:1.5px solid color-mix(in srgb,var(--accent) 55%,transparent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 10%,transparent),0 6px 18px #0004}
 .arrow svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .arrow:hover:enabled,.arrow:focus-visible:enabled{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 .arrow:disabled{color:var(--muted);background:var(--card);border-color:var(--border);box-shadow:none;opacity:.5;cursor:default}
 @media(prefers-reduced-motion:no-preference){#next:enabled{animation:nudge 1.6s ease-out 3}@keyframes nudge{40%{box-shadow:0 0 0 12px color-mix(in srgb,var(--accent) 4%,transparent),0 6px 18px #0004}}}
-#prev{left:clamp(8px,2vw,32px)}
-#next{right:clamp(8px,2vw,32px)}
 #peek{border:0;background:none;color:var(--muted)}
 #peek:hover{color:var(--accent)}
 .pager{margin-top:14px;order:-1;align-self:stretch;display:flex;justify-content:center;align-items:center;gap:10px}
@@ -78,7 +75,7 @@ article img{max-width:100%}
 #dots i::before{content:"";display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
 #dots .done i::before{transform:none}
 #play{min-width:96px;padding:4px 10px}
-@media(max-width:600px){#tipcard{padding:16px 30px}.arrow{top:calc(50% - 20px);width:40px;height:40px}.arrow svg{width:20px;height:20px}#prev{left:4px}#next{right:4px}}
+@media(max-width:600px){#tipcard{padding:16px 42px}.arrow svg{width:20px;height:20px}}
 .change{margin:22px 0;font-size:1.1rem}
 .change span{color:var(--muted);text-decoration:line-through}
 .change b{display:block;color:var(--ok);font-size:1.35rem}
@@ -88,6 +85,16 @@ article img{max-width:100%}
 .actions{display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}
 .add{display:inline-block;padding:9px 13px;border:1px solid var(--border);border-radius:10px;background:var(--card);text-decoration:none}
 [hidden]{display:none!important}
+.ico{width:18px;height:18px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+[aria-pressed=true] .ico.heart{fill:currentColor}
+/* Back and theme sit on the same vertical lines as the two arrows. */
+:root{--pad:clamp(16px,3vw,40px);--tap:44px;--arrow:52px}
+#back,#theme{display:inline-grid;place-items:center;width:var(--tap);height:var(--tap);padding:0;vertical-align:middle}
+#theme .ico{width:20px;height:20px}
+#prev{left:calc(var(--pad) + (var(--tap) - var(--arrow)) / 2)}
+#next{right:calc(var(--pad) + (var(--tap) - var(--arrow)) / 2)}
+@media(max-width:600px){:root{--tap:36px;--arrow:36px}}
+footer.muted{margin:auto 0 0;padding-top:32px;text-align:center}
 @media(prefers-reduced-motion:no-preference){
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 @keyframes drop{from{opacity:0;transform:translateY(-6px) scale(.97)}}
@@ -109,7 +116,7 @@ button:active{transform:scale(.95)}
   <noscript><p>TecHabits needs JavaScript to show the tips.</p></noscript>
   <header>
     <div class="brand"><button id="back" type="button" aria-label="Back to all tips" title="Back to all tips" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button><div><h1><a href="#" style="color:inherit;text-decoration:none">💡 TecHabits</a></h1><p class="muted">Small tech tips → smart daily habits.</p></div></div>
-    <div><a class="add" href="https://github.com/JpOriginDev/techabits/issues/new?template=tip.yml" target="_blank" rel="noopener">➕ Add a tip</a> <button id="view" type="button">▶ Play tips</button> <button id="theme" type="button" aria-label="Switch theme">🌓</button></div>
+    <div><a class="add" href="https://github.com/JpOriginDev/techabits/issues/new?template=tip.yml" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Add a tip</a> <button id="view" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg> Play tips</button> <button id="theme" type="button" aria-label="Switch theme" title="Switch theme"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" style="fill:currentColor"/></svg></button></div>
   </header>
 
   <section id="feed" aria-label="Tip cards" aria-roledescription="carousel" hidden>
@@ -117,7 +124,7 @@ button:active{transform:scale(.95)}
     <div id="tipcard" aria-live="polite"></div>
     <button type="button" class="arrow" id="next" aria-label="Next tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <button type="button" id="peek"></button>
-    <div class="pager"><div id="dots"></div><small class="muted" id="count"></small><button type="button" id="play">▶ Play</button></div>
+    <div class="pager"><div id="dots"></div><small class="muted" id="count"></small><button type="button" id="play"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg> Play</button></div>
   </section>
 
   <section id="home" hidden>
@@ -136,6 +143,7 @@ button:active{transform:scale(.95)}
     <div class="chips" id="topics"></div>
     <div class="grid" id="list"></div>
   </section>
+  <footer class="muted"><small>© 2026 Jaydeep Patel. All rights reserved.</small></footer>
 </main>
 <script>
 const $ = id => document.getElementById(id);
@@ -203,7 +211,7 @@ function cardHtml(tip) {
     <p class="change"><span>${esc(tip.before || "")}</span><b>${esc(tip.after || "")}</b></p>
     <button type="button" class="primary" data-act="how" aria-expanded="false">Show me how</button>
     <div class="how" hidden>${how}</div>
-    <div class="actions"><button type="button" data-act="save" aria-pressed="false">♡ Save</button><button type="button" data-act="share">↗ Share</button></div>`;
+    <div class="actions"><button type="button" data-act="save" aria-pressed="false"><svg class="ico heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-9-9.5C2 7 4.2 4.5 7.2 4.5c2 0 3.6 1.2 4.8 3 1.2-1.8 2.8-3 4.8-3 3 0 5.2 2.500 4.2 6-1.500 4.900-9 9.500-9 9.500z"/></svg> Save</button><button type="button" data-act="share"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg> Share</button></div>`;
 }
 
 const newest = () => [...tips].sort((a, b) => b.path.localeCompare(a.path));
@@ -213,7 +221,7 @@ function mark(path) {
   const button = $("tipcard").querySelector("[data-act=save]");
   if (!button) return;
   button.setAttribute("aria-pressed", tried.has(path));
-  button.textContent = tried.has(path) ? "♥ Saved" : "♡ Save";
+  button.innerHTML = '<svg class="ico heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-9-9.5C2 7 4.2 4.5 7.2 4.5c2 0 3.6 1.2 4.8 3 1.2-1.8 2.8-3 4.8-3 3 0 5.2 2.500 4.2 6-1.500 4.900-9 9.500-9 9.500z"/></svg> ' + (tried.has(path) ? "Saved" : "Save");
 }
 
 const hash = tip => "#" + encodeURIComponent(tip.path);
@@ -269,7 +277,7 @@ function progress() {
   if (index >= last) playing = false;
   $("dots").hidden = !playMode;
   $("play").hidden = !playMode || index >= last;
-  $("play").textContent = playing ? "⏸ Pause" : "▶ Play";
+  $("play").innerHTML = playing ? '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg> Pause' : '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg> Play';
   if (!playing) return;
   const bar = $("dots").querySelector("[aria-current=true] i");
   bar.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: SECONDS * 1000, pseudoElement: "::before", fill: "forwards" })

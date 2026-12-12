@@ -3,6 +3,7 @@ description: Share a tech tip. It appears on the website after review.
 title: "Tip: "
 labels: [tip]
 body:
+  - {type: markdown, attributes: {value: "By submitting, you agree to the [contribution terms](https://github.com/JpOriginDev/techabits/blob/main/CONTRIBUTING.md#contribution-terms)."}}
   - {type: input, id: title, attributes: {label: Title, placeholder: Make your phone feel faster}, validations: {required: true}}
   - {type: dropdown, id: topic, attributes: {label: Topic, options: ["📱 Phone", "💻 PC & Windows", "🍎 Mac", "🤖 AI Tools", "🌐 Browser", "🧩 Apps", "🔒 Privacy & Security", "🛠️ Dev Tools", "⚡ Productivity"]}, validations: {required: true}}
   - {type: dropdown, id: difficulty, attributes: {label: Difficulty, options: ["🟢 Easy", "🟡 Medium", "🔴 Advanced"]}, validations: {required: true}}
