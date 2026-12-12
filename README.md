@@ -11,6 +11,7 @@ Swipe through tips, tap **Show me how** for the steps, then **Save** or **Share*
 | Tip | Topic | Difficulty |
 |-----|-------|------------|
 | [Make your phone feel faster with animation scale](https://jporigindev.github.io/techabits/#tips%2F2026%2F12-december%2Fweek-50%2F01-faster-animations.md) | 📱 Phone | 🟡 Medium |
+| [See your analytics events live on your Android screen](https://jporigindev.github.io/techabits/#tips%2F2026%2F12-december%2Fweek-50%2F02-event-box-analytics-on-screen.md) | 🛠️ Dev Tools | 🟡 Medium |
 
 ## ➕ Add a tip
 
