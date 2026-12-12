@@ -3,14 +3,14 @@
 **Small tech tips → smart daily habits.**
 
 <p align="center">
-  <a href="https://jporigindev.github.io/techabits/">
-    <img src="https://img.shields.io/badge/%F0%9F%9A%80_Open_TecHabits-Swipe_the_latest_tips-2ea44f?style=for-the-badge" alt="Open TecHabits" height="48">
+  <a href="https://jporigindev.github.io/techabits/#all">
+    <img src="https://img.shields.io/badge/%F0%9F%9A%80_Open_TecHabits-Browse_all_tips-2ea44f?style=for-the-badge" alt="Open TecHabits" height="48">
   </a>
   <br>
-  <b>jporigindev.github.io/techabits</b>
+  <b>jporigindev.github.io/techabits/#all</b>
 </p>
 
-Swipe through tips, tap **Show me how** for the steps, then **Save** or **Share** the ones you like. Use **All tips** to search by word, topic or tag.
+Search all tips by word, topic or tag, open one, tap **Show me how** for the steps, then **Save** or **Share** the ones you like.
 
 ## ➕ Add a tip
 
