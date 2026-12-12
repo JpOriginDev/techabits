@@ -41,7 +41,7 @@ Then open <http://localhost:8000>. There is no build step.
 
 ## ⚠️ Disclaimer
 
-Menus and settings differ between devices and versions. Every tip says what it was tested on and how to undo it. Use the tips at your own risk.
+Menus and settings differ between devices and versions. Every tip says how to undo it. Use the tips at your own risk.
 
 ## 📄 License
 

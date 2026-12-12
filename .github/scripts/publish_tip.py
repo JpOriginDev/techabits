@@ -1,7 +1,7 @@
 """Turn an approved "Add a tip" issue into a tip file. The issue text is untrusted."""
 import datetime, io, json, os, re, sys
 
-NEEDED = ["Title", "Topic", "Difficulty", "Short description", "Tags", "Before", "After", "Steps", "Undo", "Tested on"]
+NEEDED = ["Title", "Topic", "Difficulty", "Short description", "Tags", "Before", "After", "Steps", "Undo"]
 
 def read(path):
     with io.open(path, encoding="utf-8") as f:
@@ -40,7 +40,6 @@ description: {one("Short description")}
 tags: [{", ".join(filter(None, tags))}]
 before: {one("Before")}
 after: {one("After")}
-tested: {one("Tested on")}
 by: {os.environ["ISSUE_USER"]}
 ---
 

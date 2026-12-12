@@ -8,7 +8,6 @@ tags: [android, android-developers, firebase, analytics, debugging, open-source,
 time: 10 min
 before: Filtering logcat or setting up DebugView to check an event
 after: Tap a floating bubble and read events on the phone, no cable
-tested: Not tested yet (written from the Event Box 1.6.0 README)
 by: JpOriginDev
 ---
 

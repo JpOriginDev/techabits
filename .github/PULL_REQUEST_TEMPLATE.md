@@ -10,4 +10,4 @@
 
 - [ ] Checked the site locally (`python -m http.server`)
 - [ ] New tips are listed in `tips.json`
-- [ ] Tips say what they were tested on and how to undo them
+- [ ] Tips explain how to undo them

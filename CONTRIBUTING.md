@@ -11,7 +11,7 @@ A maintainer reviews it, and once approved it is published with your GitHub user
 A good tip:
 
 - Solves one problem and takes a few minutes at most.
-- Has been tried by you. Say which device and version.
+- Has been tried by you.
 - Explains how to undo it and what could go wrong.
 - Is written in your own words, with no ads or referral links.
 - Does not weaken security or risk data loss.

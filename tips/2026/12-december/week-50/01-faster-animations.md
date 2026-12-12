@@ -8,7 +8,6 @@ tags: [android, speed, settings, free, no-install]
 time: 1 min
 before: Animations at 1x, longer transitions
 after: Animations at 0.5x, quicker transitions
-tested: Not tested yet (Android)
 by: JpOriginDev
 ---
 

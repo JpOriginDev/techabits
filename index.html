@@ -145,7 +145,7 @@ function slide(tip) {
     ${tip.by ? `<p class="muted">💡 Idea by <a href="https://github.com/${encodeURIComponent(tip.by)}" target="_blank" rel="noopener">@${esc(tip.by)}</a></p>` : ""}
     <p class="change"><span>${esc(tip.before || "")}</span><b>${esc(tip.after || "")}</b></p>
     <button type="button" class="primary" data-act="how" aria-expanded="false">Show me how</button>
-    <div class="how" hidden>${how}<p class="muted">Tested on: ${esc(tip.tested || "not stated")}</p></div>
+    <div class="how" hidden>${how}</div>
     <div class="actions"><button type="button" data-act="save" aria-pressed="false">♡ Save</button><button type="button" data-act="share">↗ Share</button></div>
     <p class="muted hintline">⌃ Swipe up for the next tip</p>
   </div></div>`;

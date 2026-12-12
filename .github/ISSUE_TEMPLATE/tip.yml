@@ -13,4 +13,3 @@ body:
   - {type: textarea, id: steps, attributes: {label: Steps, description: One step per line.}, validations: {required: true}}
   - {type: textarea, id: undo, attributes: {label: Undo, description: How to go back.}, validations: {required: true}}
   - {type: textarea, id: notes, attributes: {label: Things to know, description: Risks or limits.}}
-  - {type: input, id: tested, attributes: {label: Tested on, placeholder: "Pixel 8, Android 15"}, validations: {required: true}}
