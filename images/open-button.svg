@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="180" viewBox="0 0 720 180" role="img" aria-label="Open TecHabits - browse all tips">
+    <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#2563eb" />
+            <stop offset="1" stop-color="#7c3aed" />
+        </linearGradient>
+    </defs>
+    <rect x="6" y="14" width="708" height="160" rx="36" fill="#1e1b4b" opacity=".35" />
+    <rect x="6" y="4" width="708" height="160" rx="36" fill="url(#g)" />
+    <g font-family="Segoe UI, Helvetica, Arial, sans-serif" fill="#fff">
+        <text x="52" y="108" font-size="62">🚀</text>
+        <text x="146" y="84" font-size="48" font-weight="700">Open TecHabits</text>
+        <text x="148" y="128" font-size="26" opacity=".9">Browse all tips · Free · No sign-up</text>
+    </g>
+    <circle cx="636" cy="84" r="40" fill="#fff" />
+    <path d="M618 84h34m-14-16 16 16-16 16" fill="none" stroke="#4f46e5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

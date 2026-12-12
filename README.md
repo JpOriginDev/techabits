@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://jporigindev.github.io/techabits/#all">
-    <img src="https://img.shields.io/badge/%F0%9F%9A%80_Open_TecHabits-Browse_all_tips-2ea44f?style=for-the-badge" alt="Open TecHabits" height="48">
+    <img src="images/open-button.svg" alt="Open TecHabits - browse all tips" width="480">
   </a>
   <br>
   <b>jporigindev.github.io/techabits/#all</b>
