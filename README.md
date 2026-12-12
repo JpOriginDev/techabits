@@ -14,16 +14,35 @@ Search all tips by word, topic or tag, open one, tap **Show me how** for the ste
 
 ## ➕ Add a tip
 
-**How it works**
+Know a useful trick? [Fill in the form](https://github.com/JpOriginDev/techabits/issues/new?template=tip.yml) (you need a free GitHub account). After review it appears on the website with your username as "Idea by".
 
-1. Someone taps **➕ Add a tip** on the website, which opens a form on GitHub. They need a free GitHub account.
-2. They fill in the boxes and submit it.
-3. You read and test the tip, then add the `approved` label.
-4. The automation creates the file, adds it to `tips.json`, publishes the site and closes the request.
-5. The sender's GitHub username is shown on the tip as "Idea by".
+See [CONTRIBUTING.md](CONTRIBUTING.md) for what makes a good tip and how to change the site.
 
-[Open the form](https://github.com/JpOriginDev/techabits/issues/new?template=tip.yml)
+## 🛠️ Run it locally
+
+```bash
+git clone https://github.com/JpOriginDev/techabits.git
+cd techabits
+python -m http.server 8000
+```
+
+Then open <http://localhost:8000>. There is no build step.
+
+## 📁 Project structure
+
+| Path | What it holds |
+|------|---------------|
+| `index.html` | The whole website |
+| `tips/` | One Markdown file per tip, by year, month and week |
+| `tips.json` | The list of tips the site loads |
+| `TIP_TEMPLATE.md` | Starting point for a new tip |
+| `images/` | Images used in this README |
+| `.github/` | Issue forms and the publishing workflow |
 
 ## ⚠️ Disclaimer
 
 Menus and settings differ between devices and versions. Every tip says what it was tested on and how to undo it. Use the tips at your own risk.
+
+## 📄 License
+
+[MIT](LICENSE) © 2026 Jaydeep Patel
