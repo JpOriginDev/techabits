@@ -28,7 +28,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tips tips.json README.md
+          git add tips tips.json
           git commit -m "Add tip from issue #$ISSUE"
           git push
           # Pushes made by a workflow do not rebuild GitHub Pages, so ask for it.

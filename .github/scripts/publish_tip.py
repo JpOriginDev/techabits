@@ -1,5 +1,5 @@
 """Turn an approved "Add a tip" issue into a tip file. The issue text is untrusted."""
-import datetime, io, json, os, re, sys
+import io, json, os, re, sys
 
 NEEDED = ["Title", "Topic", "Difficulty", "Short description", "Tags", "Before", "After", "Steps", "Undo"]
 
@@ -25,12 +25,16 @@ tags = [re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-") for t in fields["Tags"]
 steps = [re.sub(r"^\s*(\d+[.)]|[-*])\s*", "", s).strip() for s in fields["Steps"].split("\n")]
 steps = "\n".join(f"{i}. {s}" for i, s in enumerate(filter(None, steps), 1))
 
-today = datetime.date.today()
-folder = f"tips/{today.year}/{today:%m}-{today:%B}".lower() + f"/week-{today.isocalendar()[1]:02d}"
+# The folder is the topic without its emoji, e.g. "🛠️ Dev Tools" -> tips/dev-tools.
+words = lambda text: re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+folder = "tips/" + (words(one("Topic")) or "other")
 os.makedirs(folder, exist_ok=True)
-number = max([int(m.group(1)) for m in (re.match(r"(\d+)-", n) for n in os.listdir(folder)) if m], default=0) + 1
-slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:50] or "tip"
-path = f"{folder}/{number:02d}-{slug}.md"
+slug = words(title)[:50].strip("-") or "tip"
+path = f"{folder}/{slug}.md"
+number = 1
+while os.path.exists(path):
+    number += 1
+    path = f"{folder}/{slug}-{number}.md"
 
 write(path, f"""---
 title: {title}

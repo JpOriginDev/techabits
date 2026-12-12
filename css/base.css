@@ -1,0 +1,25 @@
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,Segoe UI,sans-serif}
+main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;box-sizing:border-box;padding:24px var(--pad)}
+header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+h1{margin:0;font-size:clamp(1.8rem,6vw,2.6rem)}
+a{color:var(--accent)}
+.muted{color:var(--muted);margin:4px 0}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--border);border-radius:10px;background:var(--card);padding:9px 13px}
+button{cursor:pointer}
+button.primary,button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--card)}
+.add{display:inline-block;padding:9px 13px;border:1px solid var(--border);border-radius:10px;background:var(--card);text-decoration:none}
+[hidden]{display:none!important}
+.ico{width:18px;height:18px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+[aria-pressed=true] .ico.heart{fill:currentColor}
+/* Back and theme sit on the same vertical lines as the two arrows. */
+:root{--pad:clamp(16px,3vw,40px);--tap:44px;--arrow:52px}
+#back,#theme{display:inline-grid;place-items:center;width:var(--tap);height:var(--tap);padding:0;vertical-align:middle}
+#theme .ico{width:20px;height:20px}
+@media(max-width:600px){:root{--tap:36px;--arrow:36px}}
+footer.muted{margin:auto 0 0;padding-top:32px;text-align:center}
+@media(prefers-reduced-motion:no-preference){
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+button{transition:transform .12s,background-color .2s,border-color .2s}
+button:active{transform:scale(.95)}
+}

@@ -27,13 +27,22 @@ A good tip:
 
 1. Fork the repository and create a branch.
 2. For a new tip, copy [`TIP_TEMPLATE.md`](TIP_TEMPLATE.md) to
-   `tips/<year>/<month>/week-<number>/<nn>-<short-name>.md` and add that path to `tips.json`.
+   `tips/<topic>/<short-name>.md` (for example `tips/dev-tools/`) and add that path to the end of
+   `tips.json`. The list is in order, newest last.
 3. Run the site locally from the repository folder: `python -m http.server 8000`,
    then open <http://localhost:8000>. Opening `index.html` directly will not load the tips.
 4. Check both themes, a phone-width window and a desktop one.
 5. Open a pull request.
 
 The site is plain HTML, CSS and JavaScript with no build step. Please avoid adding dependencies.
+
+| Path | What is in it |
+|------|---------------|
+| `index.html` | Page structure |
+| `css/` | `themes`, `base`, `list` and `tip` styles |
+| `js/` | ES modules, starting at `main.js` |
+| `tips/<topic>/` | One Markdown file per tip |
+| `tips.json` | The list of tips |
 
 ### Tip file format
 
