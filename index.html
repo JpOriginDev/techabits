@@ -44,7 +44,9 @@ body.feeding{overflow:hidden}
 .feeding header{position:fixed;z-index:2;top:0;left:0;right:0;padding:12px 16px;align-items:center}
 .feeding header h1{font-size:1.2rem}
 .feeding header p{display:none}
-.feeding .brand{display:flex;align-items:center;gap:10px}
+.feeding .brand{display:flex;align-items:center;gap:6px}
+#back{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:none}
+#back:hover{background:var(--soft)}
 #feed,.slide{scrollbar-width:none}
 @media(max-width:480px){.feeding header h1{display:none}}
 #feed{height:100vh;height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory}
@@ -66,7 +68,7 @@ body.feeding{overflow:hidden}
 <main>
   <noscript><p>TecHabits needs JavaScript to show the tips.</p></noscript>
   <header>
-    <div class="brand"><button id="back" type="button" hidden>← Back</button><div><h1><a href="#" style="color:inherit;text-decoration:none">💡 TecHabits</a></h1><p class="muted">Small tech tips → smart daily habits.</p></div></div>
+    <div class="brand"><button id="back" type="button" aria-label="Back to all tips" title="Back to all tips" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button><div><h1><a href="#" style="color:inherit;text-decoration:none">💡 TecHabits</a></h1><p class="muted">Small tech tips → smart daily habits.</p></div></div>
     <div><a class="add" href="https://github.com/JpOriginDev/techabits/issues/new?template=tip.yml" target="_blank" rel="noopener">➕ Add a tip</a> <button id="view" type="button">▶ Feed</button> <button id="theme" type="button" aria-label="Switch theme">🌓</button></div>
   </header>
 
